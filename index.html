@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>textOperations</title>
+</head>
+
+<style>
+    body {
+        background-color: #434343;
+    }
+    .heading {
+        text-align: center;
+        font-size: 50px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: white;
+    }
+
+
+    .buttons {
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        margin-top: 50px;
+    }
+    .btn {
+        padding : 10px 40px;
+        background-color: #767676;
+        /* border-radius: 5px; */
+        cursor: pointer;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        height: 70px;
+        font-size: 25px;
+        color: white;
+        border: none;
+    }
+
+    .btn:hover {
+        background-color: black;
+        transition: 0.3s;
+
+    }
+
+
+    .input-text {
+        width: 100%;
+        height: 30vh;
+        font-size: 30px;
+        text-align: start;
+        border-radius: 10px;
+        vertical-align: top;
+        overflow-x: hidden;
+        padding: 10px;
+        background-color: #767676;
+        color: white;        
+    }
+    .input-text::placeholder {
+        color:white;
+    }
+    .input-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 100px;
+    }
+
+    .input-text:focus {
+        outline: none;
+    }
+
+    #result {
+        text-align: center;
+        font-size: 30px;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        color: white;
+        margin-top: 50px;
+    }
+</style>
+<body>
+    <h1 class="heading">Welcome to the textOperations</h1>
+
+    <div class="input-box">
+        <textarea class="input-text" id="input-txt" placeholder="Enter your text here..."></textarea>
+    </div>
+
+    <div class="buttons">
+        <button class="btn" onclick="countWords()">Total Words</button>
+        <button class="btn" onclick="countChar()">Total Character</button>
+        <button class="btn" onclick="toUpperCase()">Uppercase</button>
+        <button class="btn" onclick="toLowerCase()">Lowercase</button>
+        <button class="btn" onclick="clearText()">Clear</button>
+    </div>
+
+    <p id="result"></p>
+
+    <script>
+        const inputText = document.getElementById('input-txt');
+        const buttons = document.getElementById("btn");
+        const result = document.getElementById("result");
+
+        function countWords() {
+            let text = inputText.value.trim();
+            let words = text.split(/\s+/);
+            let wordCount = words.filter(word => word.length > 0).length;
+            result.innerText = `Word Count : ${wordCount}`;
+        }
+
+        function countChar(){
+            let text = inputText.value;
+            let char = text.length;
+            result.innerText = `Character Count : ${char}`;
+        }
+
+        function toUpperCase() {
+            let text = inputText.value;
+            let Uppercase = text.toUpperCase();
+            inputText.value = Uppercase;
+        }
+
+        function toLowerCase() {
+            let text = inputText.value;
+            let Lowercase = text.toLowerCase();
+            inputText.value = Lowercase;
+        } 
+
+        function clearText() {
+            inputText.value = "";
+
+        }
+    </script>
+    
+</body>
+</html>
